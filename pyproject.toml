@@ -1,0 +1,70 @@
+[project]
+name = "dzien"
+version = "0.1.0"
+description = "Dzień: plan dnia, trening, jedzenie i nawyki w jednym miejscu."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "flet==1.1.4",
+    # Pinned so pydantic-core (2.50.4) has a prebuilt Android wheel on pypi.flet.dev.
+    # Check https://docs.flet.dev/reference/binary-packages-android-ios before bumping.
+    "pydantic==2.14.3",
+]
+
+[dependency-groups]
+dev = [
+    "flet-cli==1.1.4",
+    "flet-desktop==1.1.4",
+    "flet-web==1.1.4",
+    "pytest>=8.3",
+    "pyright>=1.1.400",
+    "ruff>=0.12",
+]
+
+# --- Flet packaging (`flet build apk` / `flet build aab`) ---------------------
+
+[tool.flet]
+org = "pl.dzien"
+# Placeholder Android package name: decide before the first Google Play upload.
+bundle_id = "pl.dzien.app"
+product = "Dzień"
+company = "Dzień"
+copyright = "Copyright (C) 2026 Dzień"
+icon_background = "#0A0A0A"
+
+[tool.flet.app]
+path = "src"
+
+[tool.flet.android]
+# Only INTERNET is enabled by default; add permissions per stage (camera, notifications).
+split_per_abi = false
+
+# --- Quality tools ------------------------------------------------------------
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.pyright]
+include = ["src", "tests", "scripts"]
+exclude = ["**/__pycache__", "build", ".venv"]
+pythonVersion = "3.12"
+typeCheckingMode = "strict"
+reportMissingTypeStubs = false
+venvPath = "."
+venv = ".venv"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "B", "SIM", "RUF", "ANN", "PTH"]
+ignore = [
+    "N802", # Flet components are PascalCase functions (React style).
+    "RUF001", # Polish UI strings contain typographic characters on purpose.
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["ANN"]

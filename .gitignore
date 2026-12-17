@@ -1,51 +1,26 @@
-# Learn more https://docs.github.com/en/get-started/getting-started-with-git/ignoring-files
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
 
-# dependencies
-node_modules/
-
-# Expo
-.expo/
+# Flet build output
+build/
 dist/
-web-build/
-expo-env.d.ts
+*.apk
+*.aab
 
-# Native
-.kotlin/
-*.orig.*
-*.jks
-*.p8
-*.p12
-*.key
-*.mobileprovision
-
-# Metro
-.metro-health-check*
-
-# debug
-npm-debug.*
-yarn-debug.*
-yarn-error.*
-
-# macOS
-.DS_Store
-*.pem
-
-# local env files
-.env*.local
-
-# typescript
-*.tsbuildinfo
-
-example
-
-# generated native folders
-/ios
-/android
-
-# env files (secrets stay out of git)
+# Local data and secrets
+src/dzien_config.json
 .env
-.env.*
-!.env.example
+*.keystore
+*.jks
+*.sqlite3
 
-# test coverage
-coverage/
+# Editors / OS
+.idea/
+.DS_Store
+
+# Screenshots from scripts/screenshots.mjs
+screenshots/
